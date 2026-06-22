@@ -12,7 +12,11 @@ class Settings(BaseSettings):
     APP_NAME: str = "eSports Championship API"
     APP_VERSION: str = "0.1.0"
     DEBUG: bool = False
+
+    # Segurity
     SECRET_KEY: str = "change-me-in-production"
+    ALGORITHM: str = "cualquiera-256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1
 
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://postgres:password@localhost:5432/base_de_datos"

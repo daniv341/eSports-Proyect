@@ -11,6 +11,7 @@ from src.player.infrastructure.repositories.player_model import PlayerModel     
 from src.game.infrastructure.repositories.game_model import GameModel                # noqa: F401
 from src.region.infrastructure.repositories.region_model import RegionModel              # noqa: F401
 from src.platform.infrastructure.repositories.platform_model import PlatformModel          # noqa: F401
+from src.user.infrastructure.repositories.user_model import UserModel                    # noqa: F401
 #from src.team.infrastructure.repositories.team_model import TeamModel                # noqa: F401
 #from src.notification.infrastructure.repositories.notification_model import NotificationModel  # noqa: F401
 
