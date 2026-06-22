@@ -16,15 +16,10 @@ class CreatePlayerUseCase:
         if existing_username:
             raise EntityAlreadyExistsException("Jugador", "username", dto.username)
 
-        existing_email = await self._repo.find_by_email(dto.email)
-        if existing_email:
-            raise EntityAlreadyExistsException("Jugador", "email", dto.email)
-
         # Crear entidad de dominio
         player = Player(
             id=str(ULID()),
             username=dto.username,
-            email=dto.email,
             full_name=dto.full_name,
             country=dto.country,
             date_of_birth=dto.date_of_birth,
@@ -39,7 +34,6 @@ class CreatePlayerUseCase:
         return PlayerResponseDTO(
             id=saved.id,
             username=saved.username,
-            email=saved.email,
             full_name=saved.full_name,
             country=saved.country,
             date_of_birth=saved.date_of_birth,

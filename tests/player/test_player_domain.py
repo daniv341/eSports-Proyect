@@ -9,7 +9,6 @@ def make_player(**overrides) -> Player:
     defaults = dict(
         id="01J5T1234",
         username="ProGamer99",
-        email="gamer@esports.com",
         full_name="Juan Pérez",
         country="Argentina",
         date_of_birth=datetime(2000, 5, 15, tzinfo=timezone.utc),
@@ -31,10 +30,6 @@ class TestPlayerCreation:
     def test_raises_if_username_too_short(self):
         with pytest.raises(InvalidValueException):
             make_player(username="ab")
-
-    def test_raises_if_email_invalid(self):
-        with pytest.raises(InvalidValueException):
-            make_player(email="not-an-email")
 
     def test_raises_if_full_name_empty(self):
         with pytest.raises(InvalidValueException):

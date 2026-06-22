@@ -37,13 +37,6 @@ class SQLAlchemyPlayerRepository(PlayerRepository):
         model = result.scalar_one_or_none()
         return PlayerMapper.to_domain(model) if model else None
 
-    async def find_by_email(self, email: str) -> Player | None:
-        result = await self._session.execute(
-            select(PlayerModel).where(PlayerModel.email == email)
-        )
-        model = result.scalar_one_or_none()
-        return PlayerMapper.to_domain(model) if model else None
-
     async def find_all(self, skip: int = 0, limit: int = 20) -> list[Player]:
         result = await self._session.execute(
             select(PlayerModel).offset(skip).limit(limit)
@@ -60,7 +53,6 @@ class SQLAlchemyPlayerRepository(PlayerRepository):
             raise ValueError(f"PlayerModel con id '{player.id}' no encontrado para actualizar.")
 
         
-        model.email = player.email
         model.full_name = player.full_name
         model.country = player.country
         model.date_of_birth = player.date_of_birth

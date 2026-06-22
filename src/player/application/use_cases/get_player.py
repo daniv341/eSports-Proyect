@@ -15,7 +15,6 @@ class GetPlayerUseCase:
         return PlayerResponseDTO(
             id=player.id,
             username=player.username,
-            email=player.email,
             full_name=player.full_name,
             country=player.country,
             date_of_birth=player.date_of_birth,
@@ -39,7 +38,6 @@ class GetPlayerUseCase:
             PlayerResponseDTO(
                 id=p.id,
                 username=p.username,
-                email=p.email,
                 full_name=p.full_name,
                 country=p.country,
                 date_of_birth=p.date_of_birth,

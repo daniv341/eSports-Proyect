@@ -32,7 +32,6 @@ class UpdatePlayerUseCase:
         return PlayerResponseDTO(
             id=updated.id,
             username=updated.username,
-            email=updated.email,
             full_name=updated.full_name,
             country=updated.country,
             date_of_birth=updated.date_of_birth,

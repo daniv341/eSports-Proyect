@@ -24,10 +24,6 @@ class PlayerRepository(ABC):
         """Busca un jugador por su username único."""
         ...
 
-    @abstractmethod
-    async def find_by_email(self, email: str) -> Player | None:
-        """Busca un jugador por su email."""
-        ...
 
     @abstractmethod
     async def find_all(self, skip: int = 0, limit: int = 20) -> list[Player]:

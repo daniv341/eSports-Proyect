@@ -28,7 +28,6 @@ class Player:
     """
     id: str
     username: str
-    email: str
     full_name: str
     country: str
     date_of_birth: datetime
@@ -51,8 +50,6 @@ class Player:
             raise InvalidValueException("El username debe tener al menos 3 caracteres.")
         if len(self.username) > 30:
             raise InvalidValueException("El username no puede superar 30 caracteres.")
-        if "@" not in self.email:
-            raise InvalidValueException("El email no tiene un formato válido.")
         if not self.full_name or len(self.full_name.strip()) < 2:
             raise InvalidValueException("El nombre completo debe tener al menos 2 caracteres.")
         if not self.main_game or len(self.main_game.strip()) == 0:

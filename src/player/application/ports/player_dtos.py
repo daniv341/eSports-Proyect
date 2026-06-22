@@ -1,12 +1,11 @@
 from datetime import datetime
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, field_validator
 
 from src.player.domain.player import GamePlatform, PlayerStatus
 
 
 class CreatePlayerDTO(BaseModel):
     username: str
-    email: EmailStr
     full_name: str
     country: str
     date_of_birth: datetime
@@ -48,7 +47,6 @@ class UpdatePlayerDTO(BaseModel):
 class PlayerResponseDTO(BaseModel):
     id: str
     username: str
-    email: str
     full_name: str
     country: str
     date_of_birth: datetime

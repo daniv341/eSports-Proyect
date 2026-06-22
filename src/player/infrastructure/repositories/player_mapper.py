@@ -10,7 +10,6 @@ class PlayerMapper:
         return Player(
             id=model.id,
             username=model.username,
-            email=model.email,
             full_name=model.full_name,
             country=model.country,
             date_of_birth=model.date_of_birth,
@@ -31,7 +30,6 @@ class PlayerMapper:
         return PlayerModel(
             id=player.id,
             username=player.username,
-            email=player.email,
             full_name=player.full_name,
             country=player.country,
             date_of_birth=player.date_of_birth,

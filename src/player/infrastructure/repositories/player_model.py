@@ -17,7 +17,6 @@ class PlayerModel(SQLModel, table=True):
 
     id: str = Field(primary_key=True)
     username: str = Field(unique=True, index=True, max_length=30)
-    email: str = Field(unique=True, index=True)
     full_name: str = Field(max_length=100)
     country: str = Field(max_length=60)
     date_of_birth: datetime = Field(
