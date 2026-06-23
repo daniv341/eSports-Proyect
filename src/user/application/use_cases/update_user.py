@@ -1,6 +1,6 @@
 from src.user.application.ports.user_dtos import UpdateUserDTO, UserResponseDTO
 from src.user.domain.user_repository import UserRepository
-from src.shared.exceptions.domain_exceptions import EntityNotFoundException
+from src.shared.exceptions.domain_exceptions import EntityNotFoundException, EntityAlreadyExistsException
 from src.shared.config.security import hash_password
 
 
@@ -12,6 +12,10 @@ class UpdateUserUseCase:
         user = await self._repo.find_by_id(user_id)
         if not user:
             raise EntityNotFoundException("User", user_id)
+        
+        existing = await self._repo.find_by_email(dto.email)
+        if existing:
+            raise EntityAlreadyExistsException("User", "email", dto.email)
 
         if dto.email is not None:
             user.email = dto.email

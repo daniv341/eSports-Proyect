@@ -51,7 +51,7 @@ async def register(
     summary="Iniciar sesión del user"
 )
 async def login(
-    dto: LoginDTO,
+    dto: LoginDTO, 
     use_case: Annotated[LoginUserUseCase, Depends(get_login_use_case)]
 ) -> TokenResponseDTO:
     return await use_case.execute(dto)
@@ -91,7 +91,7 @@ async def list_users(
 async def get_user(
     user_id: str,
     use_case: Annotated[GetUserUseCase, Depends(get_get_user_use_case)],
-    current_user: CurrentUser,
+    current_user: CurrentUser, # con esta linea se asegura que el usuario esté autenticado para poder acceder al endpoint
 ) -> UserResponseDTO:
     return await use_case.execute_by_id(user_id)
 

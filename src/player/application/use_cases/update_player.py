@@ -1,6 +1,6 @@
 from src.player.application.ports.player_dtos import UpdatePlayerDTO, PlayerResponseDTO
 from src.player.domain.player_repository import PlayerRepository
-from src.shared.exceptions.domain_exceptions import EntityNotFoundException
+from src.shared.exceptions.domain_exceptions import EntityNotFoundException, EntityAlreadyExistsException
 
 
 class UpdatePlayerUseCase:

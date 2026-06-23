@@ -26,7 +26,7 @@ class CreatePlayerDTO(BaseModel):
     
     @field_validator("full_name")
     @classmethod
-    def title_must_be_valid(cls, v: str) -> str:
+    def full_name_must_be_valid(cls, v: str) -> str:
         v = v.strip()
         if len(v) < 1:
             raise ValueError("El nombre completo debe tener al menos 2 caracteres.")
@@ -42,6 +42,16 @@ class UpdatePlayerDTO(BaseModel):
     platform: GamePlatform | None = None
     bio: str | None = None
     avatar_url: str | None = None
+    
+    @field_validator("full_name")
+    @classmethod
+    def full_name_must_be_valid(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) < 1:
+            raise ValueError("El nombre completo debe tener al menos 2 caracteres.")
+        if len(v) > 100:
+            raise ValueError("El nombre completo no puede superar 100 caracteres.")
+        return v
 
 
 class PlayerResponseDTO(BaseModel):

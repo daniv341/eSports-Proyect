@@ -54,11 +54,23 @@ async def list_games(
     response_model=GameResponseDTO,
     summary="Obtener un juego por ID",
 )
-async def get_game(
+async def get_game_by_id(
     game_id: str, # se recibe el id del juego
     use_case: Annotated[GetGameUseCase, Depends(get_get_game_use_case)],
 ) -> GameResponseDTO: # se inyecta el caso de uso para obtener un juego y devuelve un GameResponseDTO
     return await use_case.execute_by_id(game_id)
+
+# asegurate de que no tengan la misma ruta, por eso puse /title porque de no tenerlo tiene la misma ruta que get_game_by_id por mas de que el argumento sea {game_title}
+@router.get(
+    "/title/{game_title}",
+    response_model=GameResponseDTO,
+    summary="Obtener un juego por título",
+)
+async def get_game_by_title(
+    game_title: str,
+    use_case: Annotated[GetGameUseCase, Depends(get_get_game_use_case)],
+) -> GameResponseDTO:
+    return await use_case.execute_by_title(game_title)
 
 # patch para actualizar un juego por su id
 @router.patch(
@@ -66,12 +78,24 @@ async def get_game(
     response_model=GameResponseDTO,
     summary="Actualizar un juego por ID",
 )
-async def update_game(
+async def update_game_by_id(
     game_id: str, # se recibe el id del juego a actualizar
     dto: UpdateGameDTO, # se recibe el dto para actualizar un juego
     use_case: Annotated[UpdateGameUseCase, Depends(get_update_game_use_case)],
 ) -> GameResponseDTO: # se inyecta el caso de uso para actualizar un juego y devuelve un GameResponseDTO
-    return await use_case.execute(game_id, dto)
+    return await use_case.execute_by_id(game_id, dto)
+
+@router.patch(
+    "/title/{game_id}",
+    response_model=GameResponseDTO,
+    summary="Actualizar un juego por title",
+)
+async def update_game_by_id(
+    game_title: str,
+    dto: UpdateGameDTO,
+    use_case: Annotated[UpdateGameUseCase, Depends(get_update_game_use_case)],
+) -> GameResponseDTO: # se inyecta el caso de uso para actualizar un juego y devuelve un GameResponseDTO
+    return await use_case.execute_by_title(game_title, dto)
 
 # delete para eliminar un juego por su id
 @router.delete(
@@ -79,8 +103,20 @@ async def update_game(
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Eliminar un juego por ID",
 )
-async def delete_game(
+async def delete_game_by_id(
     game_id: str, # se recibe el id del juego a eliminar
     use_case: Annotated[DeleteGameUseCase, Depends(get_delete_game_use_case)],
 ) -> None: # se inyecta el caso de uso para eliminar un juego y no devuelve nada
-    await use_case.execute(game_id)
+    await use_case.execute_by_id(game_id)
+
+# delete para eliminar un juego por su titulo
+@router.delete(
+    "/title/{game_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Eliminar un juego por title",
+)
+async def delete_game_by_title(
+    game_title: str, 
+    use_case: Annotated[DeleteGameUseCase, Depends(get_delete_game_use_case)],
+) -> None:
+    await use_case.execute_by_title(game_title)

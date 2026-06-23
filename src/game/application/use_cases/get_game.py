@@ -30,6 +30,30 @@ class GetGameUseCase:
             updated_at=game.updated_at,
         )
     
+
+    async def execute_by_title(self, game_id: str) -> GameResponseDTO:
+        # busca el id del juego
+        game = await self._repo.find_by_title(game_id)
+        # si no existe lanza un error
+        if not game:
+            raise EntityNotFoundException("Juego", game_id)
+
+        # dto de respuesta despues de la busqueda por id
+        return GameResponseDTO(
+            id=game.id,
+            title=game.title,
+            genre=game.genre,
+            platform=game.platform,
+            release_date=game.release_date,
+            publisher=game.publisher,
+            developer=game.developer,
+            status=game.status,
+            description=game.description,
+            created_at=game.created_at,
+            updated_at=game.updated_at,
+        )
+    
+
     async def execute_all(self, skip: int = 0, limit: int = 20) -> GameListResponseDTO:
         games = await self._repo.find_all(skip=skip, limit=limit)
 

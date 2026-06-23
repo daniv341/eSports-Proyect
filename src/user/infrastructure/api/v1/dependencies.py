@@ -26,6 +26,7 @@ def get_create_user_use_case(repo: UserRepoDep) -> CreateUserUseCase:
     return CreateUserUseCase(repo)
 
 
+# obtiene el repositorio de usuarios y retorna una instancia de LoginUserUseCase
 def get_login_use_case(repo=Depends(get_user_repository)):
     return LoginUserUseCase(repo)
 

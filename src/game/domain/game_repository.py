@@ -30,11 +30,21 @@ class GameRepository(ABC):
         ...
     
     @abstractmethod
-    async def update(self, game: Game) -> Game:
+    async def update_by_id(self, game: Game) -> Game:
+        """Actualiza un juego existente."""
+        ...
+
+    @abstractmethod
+    async def update_by_title(self, game: Game) -> Game:
         """Actualiza un juego existente."""
         ...
     
     @abstractmethod
-    async def delete(self, game_id: str) -> None:
+    async def delete_by_id(self, game_id: str) -> None:
+        """Elimina un juego por su ID."""
+        ...
+
+    @abstractmethod
+    async def delete_by_title(self, game_id: str) -> None:
         """Elimina un juego por su ID."""
         ...

@@ -42,6 +42,7 @@ class SQLAlchemyGameRepository(GameRepository):
         # devuelve el juego convertido a dominio si se encuentra, o None si no se encuentra
         return GameMapper.to_domain(model) if model else None
 
+    # find_by_id busca un juego por su titulo, si no lo encuentra devuelve None
     async def find_by_title(self, title: str) -> Game | None:
         # result espera el resultado de consultar si el juego existe en la bd por su titulo
         result = await self._session.execute(
@@ -63,8 +64,8 @@ class SQLAlchemyGameRepository(GameRepository):
         # devuelve una lista de juegos convertidos a dominio a partir de los modelos obtenidos de la consulta
         return [GameMapper.to_domain(m) for m in models]
 
-    # update actualiza un juego en la bd
-    async def update(self, game: Game) -> Game:
+    # update actualiza un juego en la bd por id
+    async def update_by_id(self, game: Game) -> Game:
         # result espera el resultado de consultar si el juego existe en la bd
         result = await self._session.execute(
             select(GameModel).where(GameModel.id == game.id)
@@ -87,8 +88,27 @@ class SQLAlchemyGameRepository(GameRepository):
         await self._session.refresh(model)
         return GameMapper.to_domain(model)
     
-    # delete elimina un juego de la bd
-    async def delete(self, game_id: str) -> None:
+    # update actualiza un juego en la bd por titulo
+    async def update_by_title(self, game: Game) -> Game:
+        result = await self._session.execute(
+            select(GameModel).where(GameModel.title == game.title)
+        )
+        model = result.scalar_one_or_none()
+        if not model:
+            raise ValueError(f"GameModel con id '{game.title}' no encontrado para actualizar.")
+        
+        model.release_date = game.release_date
+        model.publisher = game.publisher
+        model.platform = game.platform
+        model.description = game.description
+        model.status = game.status
+
+        await self._session.flush()
+        await self._session.refresh(model)
+        return GameMapper.to_domain(model)
+    
+    # delete elimina un juego de la bd por id
+    async def delete_by_id(self, game_id: str) -> None:
         # result espera el resultado de consultar si el juego existe en la bd
         result = await self._session.execute(
             select(GameModel).where(GameModel.id == game_id)
@@ -99,4 +119,14 @@ class SQLAlchemyGameRepository(GameRepository):
         if not model:
             raise ValueError(f"GameModel con id '{game_id}' no encontrado para eliminar.")
         # elimina el modelo de la sesion, lo marca para eliminación hasta que se haga un commit
+        await self._session.delete(model)
+
+    # delete elimina un juego de la bd por titulo
+    async def delete_by_title(self, game_title: str) -> None:
+        result = await self._session.execute(
+            select(GameModel).where(GameModel.title == game_title)
+        )
+        model = result.scalar_one_or_none()
+        if not model:
+            raise ValueError(f"GameModel con id '{game_title}' no encontrado para eliminar.")
         await self._session.delete(model)

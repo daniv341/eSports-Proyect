@@ -16,9 +16,7 @@ class CreateUserUseCase:
     async def execute(self, dto: CreateUserDTO) -> UserResponseDTO:
         existing = await self._repo.find_by_email(dto.email)
         if existing:
-            raise EntityAlreadyExistsException("User", dto.email)
-
-        User._validate(dto.email, dto.password)
+            raise EntityAlreadyExistsException("User", "email", dto.email)
 
         user = User(
             id=str(ULID()),

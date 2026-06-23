@@ -7,7 +7,7 @@ class DeleteGameUseCase:
         self._repo = game_repository
 
     # se encarga de buscar el id del juego para corroborar que exista, si no existe lanza un error, si existe lo borra del repositorio
-    async def execute(self, game_id: str) -> None:
+    async def execute_by_id(self, game_id: str) -> None:
         # busca el id del juego
         game = await self._repo.find_by_id(game_id)
         # si no existe lanza un error
@@ -15,4 +15,12 @@ class DeleteGameUseCase:
             raise EntityNotFoundException("Juego", game_id)
 
         # elimina el juego
-        await self._repo.delete(game_id)
+        await self._repo.delete_by_id(game_id)
+
+    # se encarga de buscar el titulo del juego para corroborar que exista, si no existe lanza un error, si existe lo borra del repositorio
+    async def execute_by_title(self, game_title: str) -> None:
+        game = await self._repo.find_by_title(game_title)
+        if not game:
+            raise EntityNotFoundException("Juego", game_title)
+
+        await self._repo.delete_by_title(game_title)
