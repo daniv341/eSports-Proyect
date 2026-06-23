@@ -12,6 +12,9 @@ class UpdatePlayerUseCase:
         if not player:
             raise EntityNotFoundException("Jugador", player_id)
 
+        # aqui es mejor que estea esta comprobacion, nunca en el dto, siempre en el caso de uso
+        player.banned_changed_to_suspended(dto.status)
+
         # Solo actualiza los campos que vienen en el DTO
         if dto.full_name is not None:
             player.full_name = dto.full_name
@@ -21,6 +24,8 @@ class UpdatePlayerUseCase:
             player.main_game = dto.main_game
         if dto.platform is not None:
             player.platform = dto.platform
+        if dto.status is not None:
+            player.status = dto.status
         if dto.bio is not None:
             player.bio = dto.bio
         if dto.avatar_url is not None:
@@ -43,7 +48,6 @@ class UpdatePlayerUseCase:
             total_wins=updated.total_wins,
             total_losses=updated.total_losses,
             total_earnings=updated.total_earnings,
-            win_rate=updated.win_rate,
             created_at=updated.created_at,
             updated_at=updated.updated_at,
         )

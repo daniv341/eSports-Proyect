@@ -2,6 +2,7 @@ from datetime import datetime
 from pydantic import BaseModel, field_validator
 
 from src.player.domain.player import GamePlatform, PlayerStatus
+from src.player.domain.validate_player import Username, FullName, MainGame
 
 
 class CreatePlayerDTO(BaseModel):
@@ -16,23 +17,18 @@ class CreatePlayerDTO(BaseModel):
 
     @field_validator("username")
     @classmethod
-    def username_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 3:
-            raise ValueError("El username debe tener al menos 3 caracteres.")
-        if len(v) > 30:
-            raise ValueError("El username no puede superar 30 caracteres.")
-        return v
+    def username_must_be_valid(cls, v):
+        return Username(v).value
     
     @field_validator("full_name")
     @classmethod
-    def full_name_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 1:
-            raise ValueError("El nombre completo debe tener al menos 2 caracteres.")
-        if len(v) > 100:
-            raise ValueError("El nombre completo no puede superar 100 caracteres.")
-        return v
+    def full_name_must_be_valid(cls, v):
+        return FullName(v).value
+    
+    @field_validator("main_game")
+    @classmethod
+    def main_game_must_be_valid(cls, v):
+        return MainGame(v).value
 
 
 class UpdatePlayerDTO(BaseModel):
@@ -40,18 +36,19 @@ class UpdatePlayerDTO(BaseModel):
     country: str | None = None
     main_game: str | None = None
     platform: GamePlatform | None = None
+    status: PlayerStatus | None = None
     bio: str | None = None
     avatar_url: str | None = None
     
     @field_validator("full_name")
     @classmethod
-    def full_name_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 1:
-            raise ValueError("El nombre completo debe tener al menos 2 caracteres.")
-        if len(v) > 100:
-            raise ValueError("El nombre completo no puede superar 100 caracteres.")
-        return v
+    def full_name_must_be_valid(cls, v):
+        return FullName(v).value
+    
+    @field_validator("main_game")
+    @classmethod
+    def main_game_must_be_valid(cls, v):
+        return MainGame(v).value
 
 
 class PlayerResponseDTO(BaseModel):
@@ -68,7 +65,6 @@ class PlayerResponseDTO(BaseModel):
     total_wins: int
     total_losses: int
     total_earnings: float
-    win_rate: float
     created_at: datetime
     updated_at: datetime
     

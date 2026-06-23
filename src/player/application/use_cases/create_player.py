@@ -45,7 +45,6 @@ class CreatePlayerUseCase:
             total_wins=saved.total_wins,
             total_losses=saved.total_losses,
             total_earnings=saved.total_earnings,
-            win_rate=saved.win_rate,
             created_at=saved.created_at,
             updated_at=saved.updated_at,
         )

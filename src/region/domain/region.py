@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from enum import Enum
 
 from src.shared.exceptions.domain_exceptions import InvalidValueException
+from src.region.domain.validate_region import Country
 
 class RegionStatus(str, Enum):
     ACTIVE = "ACTIVE"
@@ -32,21 +33,7 @@ class Region:
     updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
     def __post_init__(self):
-        self._validate()
-
-    def _validate(self):
-        if not self.country or len(self.country.strip()) < 2:
-            raise InvalidValueException("El nombre de la region debe tener al menos 3 caracteres.")
-        
-# Comportamientos de Dominio
-
-    def inactive(self) -> None:
-        self.status = RegionStatus.INACTIVE
-        self.updated_at = datetime.now(timezone.utc)
-
-    def active(self) -> None:
-        self.status = RegionStatus.ACTIVE
-        self.updated_at = datetime.now(timezone.utc)
+        self.country = Country(self.country).value
 
     @property
     def is_active(self) -> bool:

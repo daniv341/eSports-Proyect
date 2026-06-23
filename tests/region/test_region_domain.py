@@ -2,6 +2,7 @@ import pytest
 from datetime import datetime, timezone
 
 from src.region.domain.region import Region, RegionStatus, RegionType
+from src.region.domain.validate_region import Country
 from src.shared.exceptions.domain_exceptions import InvalidValueException
 
 def make_region(**override) -> Region:
@@ -21,13 +22,20 @@ class TestRegionCreation:
         assert region.type == RegionType.SA
         assert region.status == RegionStatus.ACTIVE
 
-
-    def test_raises_if_country_too_short(self):
+class TestCountry:
+    def test_invalid_country_name(self):
         with pytest.raises(InvalidValueException):
-            make_region(country="A")
+            Country("A")
+    
+    def test_valid_country_name(self):
+        country = Country("Argentina")
+        assert country.value == "Argentina"
 
 class TestRegionBehaviors:
-    def test_inactive_changes_status(self):
-        region = make_region()
-        region.inactive()
-        assert region.status == RegionStatus.INACTIVE
+    def test_active_region(self):
+        status = RegionStatus.ACTIVE
+        assert status.value == RegionStatus.ACTIVE
+
+    def test_active_region(self):
+        status = RegionStatus.INACTIVE
+        assert status.value == RegionStatus.INACTIVE

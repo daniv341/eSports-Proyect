@@ -18,7 +18,6 @@ class CreateRegionUseCase:
             id=str(ULID()),
             country=dto.country,
             type=dto.type,
-            status=dto.status,
         )
 
         saved = await self._repo.save(region)

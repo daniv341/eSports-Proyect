@@ -2,6 +2,7 @@ import pytest
 from datetime import datetime, timezone
 
 from src.user.domain.user import User
+from src.user.domain.validate_user import Email, Password
 from src.shared.exceptions.domain_exceptions import InvalidValueException
 
 
@@ -23,26 +24,34 @@ class TestCreateUser:
         user = make_user(email="danielvaca123@gmail.com")
         assert user.email == "danielvaca123@gmail.com"
 
+class TestEmail:
+    def test_invalid_email(self):
+        with pytest.raises(InvalidValueException):
+            Email("abc")
+
+    def test_valid_email(self):
+        email = Email("prueba@gmail.com")
+        assert email.value == "prueba@gmail.com"
+
+class TestPassword:
     def test_password_without_uppercase(self):
         with pytest.raises(InvalidValueException):
-            make_user(password="password123")
+            Password("password123")
 
     def test_password_without_lowercase(self):
         with pytest.raises(InvalidValueException):
-            make_user(password="PASSWORD123")
+            Password("PASSWORD123")
 
     def test_password_without_number(self):
         with pytest.raises(InvalidValueException):
-            make_user(password="Password")
+            Password("Password")
+
+    def test_valid_password(self):
+        password = Password("Password123")
+        assert password.value == "Password123"
 
 
 class TestUserBehaviors:
     def test_activate(self):
         user = make_user(is_active=False)
         assert user.is_active==False
-
-    def test_touch_updates_updated_at(self):
-        user = make_user()
-        before = user.updated_at
-        user._touch()
-        assert user.updated_at >= before

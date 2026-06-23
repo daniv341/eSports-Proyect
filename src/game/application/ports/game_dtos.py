@@ -2,6 +2,7 @@ from datetime import datetime
 from pydantic import BaseModel, field_validator
 
 from src.game.domain.game import Genres, GameStatus, Platform
+from src.game.domain.validate_game import Title, Publisher
 
 # define que atributos se crearan cuando se cree un juego, es decir que se necesita para crearlo, los demas se crearan por detras
 class CreateGameDTO(BaseModel):
@@ -17,23 +18,13 @@ class CreateGameDTO(BaseModel):
     @field_validator("title")
     @classmethod
     def title_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 2:
-            raise ValueError("El titulo del juego debe tener al menos 2 caracteres.")
-        if len(v) > 50:
-            raise ValueError("El titulo del juego no puede superar 50 caracteres.")
-        return v
+        return Title(v).value
     
     #validaciones del editor a la hora de crearlo
     @field_validator("publisher")
     @classmethod
     def publisher_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 2:
-            raise ValueError("El editor del juego debe tener al menos 2 caracteres.")
-        if len(v) > 30:
-            raise ValueError("El titulo del juego no puede superar 30 caracteres.")
-        return v
+        return Publisher(v).value
     
 # define que atributos se pueden actualizar de un juego
 class UpdateGameDTO(BaseModel):
@@ -43,6 +34,13 @@ class UpdateGameDTO(BaseModel):
     publisher: str | None = None
     description: str | None = None
     status: GameStatus | None = None
+
+    @field_validator("publisher")
+    @classmethod
+    def publisher_must_be_valid(cls, v: str) -> str:
+        return Publisher(v).value
+    
+    
 
 class GameResponseDTO(BaseModel):
     id: str

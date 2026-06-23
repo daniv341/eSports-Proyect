@@ -1,6 +1,8 @@
 from datetime import datetime
 from pydantic import BaseModel, EmailStr, field_validator
 
+from src.user.domain.validate_user import Email, Password
+
 
 class CreateUserDTO(BaseModel):
     email: str
@@ -8,26 +10,13 @@ class CreateUserDTO(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def email_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 5:
-            raise ValueError("El email debe tener al menos 5 caracteres.")
-        if v.count("@") != 1:
-            raise ValueError("El email no tiene un formato válido.")
-        return v
-    
+    def email_must_be_valid(cls, v):
+        return Email(v).value
+
     @field_validator("password")
     @classmethod
-    def password_must_be_valid(cls, v: str) -> str:
-        if len(v) < 8:
-            raise ValueError("La contraseña debe tener al menos 8 caracteres.")
-        if not any(c.isupper() for c in v):
-            raise ValueError("La contraseña debe contener al menos una letra mayúscula.")
-        if not any(c.islower() for c in v):
-            raise ValueError("La contraseña debe contener al menos una letra minúscula.")
-        if not any(c.isdigit() for c in v):
-            raise ValueError("La contraseña debe contener al menos un número.")
-        return v
+    def password_must_be_valid(cls, v):
+        return Password(v).value
 
 
 class UpdateUserDTO(BaseModel):
@@ -37,26 +26,13 @@ class UpdateUserDTO(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def email_must_be_valid(cls, v: str) -> str:
-        v = v.strip()
-        if len(v) < 5:
-            raise ValueError("El email debe tener al menos 5 caracteres.")
-        if v.count("@") != 1:
-            raise ValueError("El email no tiene un formato válido.")
-        return v
-    
+    def email_must_be_valid(cls, v):
+        return Email(v).value
+
     @field_validator("password")
     @classmethod
-    def password_must_be_valid(cls, v: str) -> str:
-        if len(v) < 8:
-            raise ValueError("La contraseña debe tener al menos 8 caracteres.")
-        if not any(c.isupper() for c in v):
-            raise ValueError("La contraseña debe contener al menos una letra mayúscula.")
-        if not any(c.islower() for c in v):
-            raise ValueError("La contraseña debe contener al menos una letra minúscula.")
-        if not any(c.isdigit() for c in v):
-            raise ValueError("La contraseña debe contener al menos un número.")
-        return v
+    def password_must_be_valid(cls, v):
+        return Password(v).value
 
 
 class UserResponseDTO(BaseModel):

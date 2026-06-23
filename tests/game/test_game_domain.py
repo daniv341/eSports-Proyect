@@ -2,6 +2,7 @@ import pytest
 from datetime import datetime, timezone
 
 from src.game.domain.game import Game, GameStatus, Platform, Genres
+from src.game.domain.validate_game import Title, Publisher
 from src.shared.exceptions.domain_exceptions import InvalidValueException
 
 # define una función para crear un juego con datos por defecto, pero que permita sobrescribir esos datos para probar diferentes casos
@@ -26,24 +27,36 @@ class TestGameCreation:
         assert game.status == GameStatus.ACTIVE
 
     # prueba que se lanza una excepción si el título es demasiado corto
-    def test_raises_if_title_too_short(self):
-        with pytest.raises(InvalidValueException):
-            make_game(title="a")
-
     # prueba que se lanza una excepción si el editor es demasiado corto
-    def test_raises_if_publisher_too_short(self):
+class TestTitle:
+    def test_invalid_title(self):
         with pytest.raises(InvalidValueException):
-            make_game(publisher="a")
+            Title("a")
 
-class TestGameBehaviors:
-    # prueba que el método inactive cambia el estado del juego a INACTIVE
-    def test_inactive_changes_status(self):
-        game = make_game()
-        game.inactive()
-        assert game.status == GameStatus.INACTIVE
+    def test_valid_title(self):
+        title = Title("Call of Duty")
+        assert title.value == "Call of Duty"
 
-    # prueba que el método discontinue cambia el estado del juego a DISCONTINUED
-    def test_discontinue_changes_status(self):
-        game = make_game()
-        game.discontinued()
-        assert game.status == GameStatus.DISCONTINUED
+class TestPublisher:
+    def test_invalid_publisher(self):
+        with pytest.raises(InvalidValueException):
+            Title("a")
+
+    def test_valid_publisher(self):
+        publisher = Publisher("Activision")
+        assert publisher.value == "Activision"
+
+class TestStatus:
+    def test_discontinued_game(self):
+        status = GameStatus.DISCONTINUED
+        assert status.value == GameStatus.DISCONTINUED
+
+    def test_active_game(self):
+        status = GameStatus.ACTIVE
+        assert status.value == GameStatus.ACTIVE
+
+    def test_cannot_discontinued_inactive_game(self):
+        player = make_game(status=GameStatus.DISCONTINUED)
+        with pytest.raises(InvalidValueException):
+            player.discontinued_changed_to_inactive(GameStatus.INACTIVE)
+        assert player.status == GameStatus.DISCONTINUED

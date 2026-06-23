@@ -26,7 +26,6 @@ class GetPlayerUseCase:
             total_wins=player.total_wins,
             total_losses=player.total_losses,
             total_earnings=player.total_earnings,
-            win_rate=player.win_rate,
             created_at=player.created_at,
             updated_at=player.updated_at,
         )
@@ -49,7 +48,6 @@ class GetPlayerUseCase:
                 total_wins=p.total_wins,
                 total_losses=p.total_losses,
                 total_earnings=p.total_earnings,
-                win_rate=p.win_rate,
                 created_at=p.created_at,
                 updated_at=p.updated_at,
             )

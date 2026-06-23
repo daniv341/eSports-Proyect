@@ -25,13 +25,11 @@ class TestCreatePlatform:
         assert platform.status == PlatformStatus.ACTIVE
 
 
-class TestPlatformBehaviors:
-    def test_activate(self):
-        platform = make_platform(status=PlatformStatus.INACTIVE)
-        platform.activate()
-        assert platform.status == PlatformStatus.ACTIVE
+class TestStatus:
+    def test_active_platform(self):
+        status = PlatformStatus.ACTIVE
+        assert status.value == PlatformStatus.ACTIVE
 
-    def test_deactivate(self):
-        platform = make_platform()
-        platform.deactivate()
-        assert platform.status == PlatformStatus.INACTIVE
+    def test_inactive_platform(self):
+        status = PlatformStatus.INACTIVE
+        assert status.value == PlatformStatus.INACTIVE

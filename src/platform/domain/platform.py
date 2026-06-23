@@ -31,16 +31,6 @@ class Platform:
     created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
-# Comportamiento de Dominio
-
-    def activate(self) -> None:
-        self.status = PlatformStatus.ACTIVE
-        self._touch()
-
-    def deactivate(self) -> None:
-        self.status = PlatformStatus.INACTIVE
-        self._touch()
-
     @property
     def is_active(self) -> bool:
         return self.status == PlatformStatus.ACTIVE

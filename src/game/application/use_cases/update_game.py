@@ -15,6 +15,9 @@ class UpdateGameUseCase:
         if not game:
             raise EntityNotFoundException("Juego", game_id)
 
+        # aqui es mejor que estea esta comprobacion, nunca en el dto, siempre en el caso de uso
+        game.discontinued_changed_to_inactive(dto.status)
+
         # solo actualiza los campos que vienen en el DTO, es decir debe tener los mismo campos que UpdateGameDTO
         if dto.release_date is not None:
             game.release_date = dto.release_date
@@ -51,6 +54,8 @@ class UpdateGameUseCase:
         game = await self._repo.find_by_title(game_id)
         if not game:
             raise EntityNotFoundException("Juego", game_id)
+
+        game.discontinued_changed_to_inactive(dto.status)
 
         if dto.release_date is not None:
             game.release_date = dto.release_date
