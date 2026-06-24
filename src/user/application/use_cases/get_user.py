@@ -1,4 +1,4 @@
-from src.user.application.ports.user_dtos import UserResponseDTO, UserListResponseDTO
+from src.user.application.ports.user_dtos import UserResponseDTO, UserWithPlayerResponseDTO, UserListResponseDTO
 from src.user.domain.user_repository import UserRepository
 from src.shared.exceptions.domain_exceptions import EntityNotFoundException
 
@@ -19,6 +19,7 @@ class GetUserUseCase:
             created_at=user.created_at,
             updated_at=user.updated_at,
         )
+    
     
     async def execute_by_email(self, email: str) -> UserResponseDTO:
         user = await self._repo.find_by_email(email)

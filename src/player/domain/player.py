@@ -27,6 +27,7 @@ class Player:
     No tiene dependencias de frameworks externos.
     """
     id: str
+    user_id: str
     username: str
     full_name: str
     country: str

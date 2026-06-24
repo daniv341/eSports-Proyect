@@ -14,6 +14,31 @@ class GetPlayerUseCase:
 
         return PlayerResponseDTO(
             id=player.id,
+            user_id=player.user_id,
+            username=player.username,
+            full_name=player.full_name,
+            country=player.country,
+            date_of_birth=player.date_of_birth,
+            main_game=player.main_game,
+            platform=player.platform,
+            status=player.status,
+            bio=player.bio,
+            avatar_url=player.avatar_url,
+            total_wins=player.total_wins,
+            total_losses=player.total_losses,
+            total_earnings=player.total_earnings,
+            created_at=player.created_at,
+            updated_at=player.updated_at,
+        )
+    
+    async def execute_by__user_id(self, user_id: str) -> PlayerResponseDTO:
+        player = await self._repo.find_by_user_id(user_id)
+        if not player:
+            raise EntityNotFoundException("Jugador", user_id)
+
+        return PlayerResponseDTO(
+            id=player.id,
+            user_id=player.user_id,
             username=player.username,
             full_name=player.full_name,
             country=player.country,
@@ -36,6 +61,7 @@ class GetPlayerUseCase:
         player_dtos = [
             PlayerResponseDTO(
                 id=p.id,
+                user_id=p.user_id,
                 username=p.username,
                 full_name=p.full_name,
                 country=p.country,

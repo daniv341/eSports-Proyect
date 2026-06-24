@@ -8,12 +8,14 @@ from src.user.application.ports.user_dtos import (
     TokenResponseDTO,
     UpdateUserDTO,
     UserResponseDTO,
+    UserWithPlayerResponseDTO,
     UserListResponseDTO,
 )
 from src.user.application.use_cases.create_user import CreateUserUseCase
 from src.user.application.use_cases.login_user import LoginUserUseCase
 from src.user.application.use_cases.logout_user import LogoutUserUseCase
 from src.user.application.use_cases.get_user import GetUserUseCase
+from src.user.application.use_cases.get_user_with_player import GetUserWithPlayerUseCase
 from src.user.application.use_cases.update_user import UpdateUserUseCase
 from src.user.application.use_cases.delete_user import DeleteUserUseCase
 from src.user.infrastructure.api.v1.dependencies import (
@@ -21,6 +23,7 @@ from src.user.infrastructure.api.v1.dependencies import (
     get_login_use_case,
     get_logout_use_case,
     get_get_user_use_case,
+    get_get_user_with_player_use_case,
     get_update_user_use_case,
     get_delete_user_use_case,
 )
@@ -91,9 +94,21 @@ async def list_users(
 async def get_user(
     user_id: str,
     use_case: Annotated[GetUserUseCase, Depends(get_get_user_use_case)],
-    current_user: CurrentUser, # con esta linea se asegura que el usuario esté autenticado para poder acceder al endpoint
+    #current_user: CurrentUser, # con esta linea se asegura que el usuario esté autenticado para poder acceder al endpoint
 ) -> UserResponseDTO:
     return await use_case.execute_by_id(user_id)
+
+# como sabras la ruta la debes cambiar para que sea diferente
+@router.get(
+    "/{user_id}/player",
+    response_model=UserWithPlayerResponseDTO, # este es el DTO para user con player
+    summary="Obtener un user por ID con player",
+) # debes importar el caso de uso propio de user con player asi tambien como la dependencia(dependencies.py)
+async def get_user_with_player(
+    user_id: str,
+    use_case: Annotated[GetUserWithPlayerUseCase, Depends(get_get_user_with_player_use_case)],
+) -> UserWithPlayerResponseDTO:
+    return await use_case.execute_by_id_with_player(user_id)
 
 
 @router.patch(

@@ -9,6 +9,7 @@ class PlayerMapper:
     def to_domain(model: PlayerModel) -> Player:
         return Player(
             id=model.id,
+            user_id=model.user_id,
             username=model.username,
             full_name=model.full_name,
             country=model.country,
@@ -29,6 +30,7 @@ class PlayerMapper:
     def to_model(player: Player) -> PlayerModel:
         return PlayerModel(
             id=player.id,
+            user_id=player.user_id,
             username=player.username,
             full_name=player.full_name,
             country=player.country,

@@ -1,5 +1,17 @@
 from src.shared.exceptions.domain_exceptions import InvalidValueException
 
+class UserID:
+    def __init__(self, value: str):
+        value = value.strip()
+
+        if len(value) == 0:
+            raise InvalidValueException("El user_id no puede estar vacio, debe asociarse a un usuario.")
+
+        self.value = value
+
+    def __str__(self):
+        return self.value
+
 class Username:
     def __init__(self, value: str):
         value = value.strip()

@@ -3,6 +3,8 @@ from pydantic import BaseModel, EmailStr, field_validator
 
 from src.user.domain.validate_user import Email, Password
 
+from src.player.application.ports.player_dtos import PlayerResponseDTO
+
 
 class CreateUserDTO(BaseModel):
     email: str
@@ -37,6 +39,18 @@ class UpdateUserDTO(BaseModel):
 
 class UserResponseDTO(BaseModel):
     id: str
+    email: str
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class UserWithPlayerResponseDTO(BaseModel):
+    id: str
+    player: PlayerResponseDTO
+    is_active: bool
     email: str
     created_at: datetime
     updated_at: datetime

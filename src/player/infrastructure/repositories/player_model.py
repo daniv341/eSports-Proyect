@@ -16,6 +16,7 @@ class PlayerModel(SQLModel, table=True):
     __tablename__ = "players"
 
     id: str = Field(primary_key=True)
+    user_id: str = Field(foreign_key="users.id", unique=True, index=True)
     username: str = Field(unique=True, index=True, max_length=30)
     full_name: str = Field(max_length=100)
     country: str = Field(max_length=60)

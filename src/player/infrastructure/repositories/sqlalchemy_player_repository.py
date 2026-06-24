@@ -29,6 +29,13 @@ class SQLAlchemyPlayerRepository(PlayerRepository):
         )
         model = result.scalar_one_or_none()
         return PlayerMapper.to_domain(model) if model else None
+    
+    async def find_by_user_id(self, user_id: str) -> Player | None:
+        result = await self._session.execute(
+            select(PlayerModel).where(PlayerModel.user_id == user_id)
+        )
+        model = result.scalar_one_or_none()
+        return PlayerMapper.to_domain(model) if model else None
 
     async def find_by_username(self, username: str) -> Player | None:
         result = await self._session.execute(

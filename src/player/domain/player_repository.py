@@ -20,6 +20,11 @@ class PlayerRepository(ABC):
         ...
 
     @abstractmethod
+    async def find_by_user_id(self, user_id: str) -> Player | None:
+        """Busca un jugador por su ID."""
+        ...
+
+    @abstractmethod
     async def find_by_username(self, username: str) -> Player | None:
         """Busca un jugador por su username único."""
         ...
