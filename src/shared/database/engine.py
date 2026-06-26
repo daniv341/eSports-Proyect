@@ -1,5 +1,6 @@
 from typing import AsyncGenerator
 
+from sqlalchemy import NullPool
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 from sqlmodel import SQLModel
@@ -10,6 +11,7 @@ engine = create_async_engine(
     settings.DATABASE_URL,
     echo=False, #si pones true hatr que se imprima en pantalla la configuracion que este haciendo alchemy
     future=True,
+    poolclass=NullPool # abre una nueva conexion a la base de datos por cada request, no la reutiliza, es IMPORTANTE PARA LOS TEST, EN PRODUCCION QUITARLO PARA MAYOR RENDIMIENTO
 )
 
 AsyncSessionLocal = sessionmaker(

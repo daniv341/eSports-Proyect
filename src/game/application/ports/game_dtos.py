@@ -1,16 +1,19 @@
 from datetime import datetime
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, field_validator, ConfigDict
 
-from src.game.domain.game import Genres, GameStatus, Platform
+from src.game.domain.game import Genres, GameStatus
 from src.game.domain.validate_game import Title, Publisher
+
+from src.platform.application.ports.platform_dtos import PlatformResponseShortDTO
 
 # define que atributos se crearan cuando se cree un juego, es decir que se necesita para crearlo, los demas se crearan por detras
 class CreateGameDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid") # esto lanza un error 422 si se mandan campos que no van en el dto(ejemplo active)
     title: str
     genre: Genres
     release_date: datetime
     publisher: str
-    platform: Platform
+    platform: str
     developer: str | None = None
     description: str | None = None
 
@@ -29,7 +32,7 @@ class CreateGameDTO(BaseModel):
 # define que atributos se pueden actualizar de un juego
 class UpdateGameDTO(BaseModel):
     #genre: Genres | None = None el genero no se puede cambiar, es un ejemplo
-    platform: Platform | None = None
+    platform: str | None = None
     release_date: datetime | None = None
     publisher: str | None = None
     description: str | None = None
@@ -40,13 +43,12 @@ class UpdateGameDTO(BaseModel):
     def publisher_must_be_valid(cls, v: str) -> str:
         return Publisher(v).value
     
-    
 
 class GameResponseDTO(BaseModel):
     id: str
     title: str
     genre: Genres
-    platform: Platform
+    platform: PlatformResponseShortDTO
     release_date: datetime
     publisher: str
     developer: str | None
@@ -54,6 +56,13 @@ class GameResponseDTO(BaseModel):
     description: str | None
     created_at: datetime
     updated_at: datetime
+
+    # nose, investigar
+    model_config = {"from_attributes": True}
+
+class GameResponseShortDTO(BaseModel):
+    title: str
+    genre: Genres
 
     # nose, investigar
     model_config = {"from_attributes": True}

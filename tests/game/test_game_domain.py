@@ -1,7 +1,7 @@
 import pytest
 from datetime import datetime, timezone
 
-from src.game.domain.game import Game, GameStatus, Platform, Genres
+from src.game.domain.game import Game, GameStatus, Genres
 from src.game.domain.validate_game import Title, Publisher
 from src.shared.exceptions.domain_exceptions import InvalidValueException
 
@@ -13,7 +13,7 @@ def make_game(**overrides) -> Game:
         genre=Genres.SPORTS,
         release_date=datetime(2020, 1, 1, tzinfo=timezone.utc),
         publisher="Game Studio",
-        platform=Platform.PC,
+        platform="NJDSJJWNDSKKDSDSS",
         developer="Dev Team",
     )
     defaults.update(overrides)

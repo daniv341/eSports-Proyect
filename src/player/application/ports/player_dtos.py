@@ -1,9 +1,12 @@
 from datetime import datetime
 from pydantic import BaseModel, field_validator
 
-from src.player.domain.player import GamePlatform, PlayerStatus
-from src.player.domain.validate_player import UserID, Username, FullName, MainGame
+from src.player.domain.player import PlayerStatus
+from src.player.domain.validate_player import UserID, Username, FullName
 
+from src.game.application.ports.game_dtos import GameResponseShortDTO
+from src.platform.application.ports.platform_dtos import PlatformResponseShortDTO
+from src.region.application.ports.region_dtos import RegionResponseShortDTO
 
 class CreatePlayerDTO(BaseModel):
     user_id: str
@@ -11,8 +14,8 @@ class CreatePlayerDTO(BaseModel):
     full_name: str
     country: str
     date_of_birth: datetime
-    main_game: str
-    platform: GamePlatform
+    game: str | None = None
+    platform: str | None = None
     bio: str | None = None
     avatar_url: str | None = None
 
@@ -26,11 +29,6 @@ class CreatePlayerDTO(BaseModel):
     def full_name_must_be_valid(cls, v):
         return FullName(v).value
     
-    @field_validator("main_game")
-    @classmethod
-    def main_game_must_be_valid(cls, v):
-        return MainGame(v).value
-    
     @field_validator("user_id")
     @classmethod
     def user_id_must_be_valid(cls, v):
@@ -40,8 +38,8 @@ class CreatePlayerDTO(BaseModel):
 class UpdatePlayerDTO(BaseModel):
     full_name: str | None = None
     country: str | None = None
-    main_game: str | None = None
-    platform: GamePlatform | None = None
+    game: str | None = None
+    platform: str | None = None
     status: PlayerStatus | None = None
     bio: str | None = None
     avatar_url: str | None = None
@@ -50,11 +48,6 @@ class UpdatePlayerDTO(BaseModel):
     @classmethod
     def full_name_must_be_valid(cls, v):
         return FullName(v).value
-    
-    @field_validator("main_game")
-    @classmethod
-    def main_game_must_be_valid(cls, v):
-        return MainGame(v).value
 
 
 class PlayerResponseDTO(BaseModel):
@@ -62,16 +55,13 @@ class PlayerResponseDTO(BaseModel):
     user_id: str
     username: str
     full_name: str
-    country: str
+    country: RegionResponseShortDTO
     date_of_birth: datetime
-    main_game: str
-    platform: GamePlatform
+    game: GameResponseShortDTO
+    platform: PlatformResponseShortDTO
     status: PlayerStatus
     bio: str | None
     avatar_url: str | None
-    total_wins: int
-    total_losses: int
-    total_earnings: float
     created_at: datetime
     updated_at: datetime
     

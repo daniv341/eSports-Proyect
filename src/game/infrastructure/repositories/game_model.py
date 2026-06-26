@@ -5,7 +5,7 @@ from sqlalchemy import Column, DateTime
 
 from sqlmodel import SQLModel, Field
 
-from src.game.domain.game import GameStatus, Genres, Platform
+from src.game.domain.game import GameStatus, Genres
 
 class GameModel(SQLModel, table=True):
     """
@@ -26,7 +26,7 @@ class GameModel(SQLModel, table=True):
     id: str = Field(primary_key=True)
     title: str = Field(unique=True, index=True, max_length=50)
     genre: Genres
-    platform: Platform
+    platform: str = Field(foreign_key="platforms.id", index=True)
     release_date: datetime = Field(
         sa_column=Column(DateTime(timezone=True), nullable=False)
     )

@@ -1,8 +1,8 @@
 import pytest
 from datetime import datetime, timezone
 
-from src.player.domain.player import Player, PlayerStatus, GamePlatform
-from src.player.domain.validate_player import UserID, Username, FullName, MainGame
+from src.player.domain.player import Player, PlayerStatus
+from src.player.domain.validate_player import UserID, Username, FullName
 from src.shared.exceptions.domain_exceptions import InvalidValueException
 
 
@@ -12,10 +12,10 @@ def make_player(**overrides) -> Player:
         user_id="1234FDHAE",
         username="ProGamer99",
         full_name="Juan Pérez",
-        country="Argentina",
+        country="KBSJSFKWKE",
         date_of_birth=datetime(2000, 5, 15, tzinfo=timezone.utc),
-        main_game="League of Legends",
-        platform=GamePlatform.PC,
+        game="KSJSBSDNES",
+        platform="PC",
     )
     defaults.update(overrides)
     return Player(**defaults)
@@ -53,11 +53,6 @@ class TestFullname:
     def test_valid_email(self):
         username = Username("carlos perez")
         assert username.value == "carlos perez"
-
-class TestMainGame:
-    def test_main_game(self):
-        with pytest.raises(InvalidValueException):
-            MainGame("")
 
 class TestStatus:
     def test_ban_player(self):

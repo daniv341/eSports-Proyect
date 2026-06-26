@@ -39,15 +39,3 @@ class FullName:
 
     def __str__(self):
         return self.value
-    
-class MainGame:
-    def __init__(self, value: str):
-        value = value.strip()
-
-        if len(value) == 0:
-            raise InvalidValueException("El juego principal no puede estar vacío.")
-
-        self.value = value
-
-    def __str__(self):
-        return self.value

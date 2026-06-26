@@ -22,6 +22,11 @@ class PlatformResponseDTO(BaseModel):
 
     model_config = {"from_attributes": True}
 
+class PlatformResponseShortDTO(BaseModel):
+    console: Console
+
+    model_config = {"from_attributes": True}
+
 
 class PlatformListResponseDTO(BaseModel):
     platforms: list[PlatformResponseDTO]

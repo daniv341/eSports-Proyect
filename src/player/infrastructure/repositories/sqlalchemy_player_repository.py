@@ -63,15 +63,12 @@ class SQLAlchemyPlayerRepository(PlayerRepository):
         model.full_name = player.full_name
         model.country = player.country
         model.date_of_birth = player.date_of_birth
-        model.main_game = player.main_game
+        model.game = player.game
         model.platform = player.platform
         model.status = player.status
         model.username = player.username
         model.bio = player.bio
         model.avatar_url = player.avatar_url
-        model.total_wins = player.total_wins
-        model.total_losses = player.total_losses
-        model.total_earnings = player.total_earnings
         model.updated_at = player.updated_at
 
         await self._session.flush()

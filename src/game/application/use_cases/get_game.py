@@ -2,10 +2,17 @@ from src.game.application.ports.game_dtos import GameResponseDTO, GameListRespon
 from src.game.domain.game_repository import GameRepository
 from src.shared.exceptions.domain_exceptions import EntityNotFoundException
 
+from src.platform.domain.platform_repository import PlatformRepository
+
+from src.platform.application.ports.platform_dtos import PlatformResponseShortDTO
+
+from src.game.application.servicies.game_validator import _to_game_validator, _to_game_response
+
 class GetGameUseCase:
     # inyecta el repositorio por el constructor, lo que permite separar al objeto para poder probarlo con un repositorio simulado o mockeado
-    def __init__(self, game_repository: GameRepository):
+    def __init__(self, game_repository: GameRepository, platform_repository: PlatformRepository):
         self._repo = game_repository
+        self._repo_platform = platform_repository
 
     # se encarga de buscar el juego por el id, si no lo encuentra lanza un error, si lo encuentra devuelve un dto con los datos del juego
     async def execute_by_id(self, game_id: str) -> GameResponseDTO:
@@ -14,13 +21,17 @@ class GetGameUseCase:
         # si no existe lanza un error
         if not game:
             raise EntityNotFoundException("Juego", game_id)
+        
+        platform = await _to_game_validator(game, self._repo_platform)
 
         # dto de respuesta despues de la busqueda por id
         return GameResponseDTO(
             id=game.id,
             title=game.title,
             genre=game.genre,
-            platform=game.platform,
+            platform=PlatformResponseShortDTO(
+                console=platform.console
+            ),
             release_date=game.release_date,
             publisher=game.publisher,
             developer=game.developer,
@@ -37,13 +48,17 @@ class GetGameUseCase:
         # si no existe lanza un error
         if not game:
             raise EntityNotFoundException("Juego", game_id)
+        
+        platform = await _to_game_validator(game, self._repo_platform)
 
         # dto de respuesta despues de la busqueda por id
         return GameResponseDTO(
             id=game.id,
             title=game.title,
             genre=game.genre,
-            platform=game.platform,
+            platform=PlatformResponseShortDTO(
+                console=platform.console
+            ),
             release_date=game.release_date,
             publisher=game.publisher,
             developer=game.developer,
@@ -58,19 +73,7 @@ class GetGameUseCase:
         games = await self._repo.find_all(skip=skip, limit=limit)
 
         game_dtos = [
-            GameResponseDTO(
-                id=g.id,
-                title=g.title,
-                genre=g.genre,
-                platform=g.platform,
-                release_date=g.release_date,
-                publisher=g.publisher,
-                developer=g.developer,
-                status=g.status,
-                description=g.description,
-                created_at=g.created_at,
-                updated_at=g.updated_at,
-            )
+            await _to_game_response(g, self._repo_platform)
             for g in games
         ]
 

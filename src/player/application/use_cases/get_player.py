@@ -2,55 +2,84 @@ from src.player.application.ports.player_dtos import PlayerResponseDTO, PlayerLi
 from src.player.domain.player_repository import PlayerRepository
 from src.shared.exceptions.domain_exceptions import EntityNotFoundException
 
+from src.user.domain.user_repository import UserRepository
+from src.game.domain.game_repository import GameRepository
+from src.region.domain.region_repository import RegionRepository
+from src.platform.domain.platform_repository import PlatformRepository
+
+from src.game.application.ports.game_dtos import GameResponseShortDTO
+from src.region.application.ports.region_dtos import RegionResponseShortDTO
+from src.platform.application.ports.platform_dtos import PlatformResponseShortDTO
+
+from src.player.application.servicies.player_validator import _to_player_response, _to_player_validator
 
 class GetPlayerUseCase:
-    def __init__(self, player_repository: PlayerRepository):
+    def __init__(self, player_repository: PlayerRepository, user_repository: UserRepository, game_repository: GameRepository, region_repository: RegionRepository, platform_repository: PlatformRepository):
         self._repo = player_repository
+        self._repo_user = user_repository
+        self._repo_game = game_repository
+        self._repo_region = region_repository
+        self._repo_platform = platform_repository
 
     async def execute_by_id(self, player_id: str) -> PlayerResponseDTO:
         player = await self._repo.find_by_id(player_id)
         if not player:
             raise EntityNotFoundException("Jugador", player_id)
+        
+        game, country, platform = await _to_player_validator(player, self._repo_user, self._repo_game, self._repo_region, self._repo_platform)
 
         return PlayerResponseDTO(
             id=player.id,
             user_id=player.user_id,
             username=player.username,
             full_name=player.full_name,
-            country=player.country,
+            country=RegionResponseShortDTO(
+                country=country.country,
+                type=country.type
+            ),
             date_of_birth=player.date_of_birth,
-            main_game=player.main_game,
-            platform=player.platform,
+            game=GameResponseShortDTO(
+                title=game.title,
+                genre=game.genre
+            ),
+            platform=PlatformResponseShortDTO(
+                console=platform.console
+            ),
             status=player.status,
             bio=player.bio,
             avatar_url=player.avatar_url,
-            total_wins=player.total_wins,
-            total_losses=player.total_losses,
-            total_earnings=player.total_earnings,
             created_at=player.created_at,
             updated_at=player.updated_at,
         )
+
     
     async def execute_by__user_id(self, user_id: str) -> PlayerResponseDTO:
         player = await self._repo.find_by_user_id(user_id)
         if not player:
             raise EntityNotFoundException("Jugador", user_id)
+        
+        game, country, platform = await _to_player_validator(player, self._repo_user, self._repo_game, self._repo_region, self._repo_platform)
 
         return PlayerResponseDTO(
             id=player.id,
             user_id=player.user_id,
             username=player.username,
             full_name=player.full_name,
-            country=player.country,
+            country=RegionResponseShortDTO(
+                country=country.country,
+                type=country.type
+            ),
             date_of_birth=player.date_of_birth,
-            main_game=player.main_game,
-            platform=player.platform,
+            game=GameResponseShortDTO(
+                title=game.title,
+                genre=game.genre
+            ),
+            platform=PlatformResponseShortDTO(
+                console=platform.console
+            ),
             status=player.status,
             bio=player.bio,
             avatar_url=player.avatar_url,
-            total_wins=player.total_wins,
-            total_losses=player.total_losses,
-            total_earnings=player.total_earnings,
             created_at=player.created_at,
             updated_at=player.updated_at,
         )
@@ -59,24 +88,7 @@ class GetPlayerUseCase:
         players = await self._repo.find_all(skip=skip, limit=limit)
 
         player_dtos = [
-            PlayerResponseDTO(
-                id=p.id,
-                user_id=p.user_id,
-                username=p.username,
-                full_name=p.full_name,
-                country=p.country,
-                date_of_birth=p.date_of_birth,
-                main_game=p.main_game,
-                platform=p.platform,
-                status=p.status,
-                bio=p.bio,
-                avatar_url=p.avatar_url,
-                total_wins=p.total_wins,
-                total_losses=p.total_losses,
-                total_earnings=p.total_earnings,
-                created_at=p.created_at,
-                updated_at=p.updated_at,
-            )
+            await _to_player_response(p, self._repo_user, self._repo_game, self._repo_region, self._repo_platform)
             for p in players
         ]
 

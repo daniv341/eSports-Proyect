@@ -27,6 +27,12 @@ class RegionResponseDTO(BaseModel):
 
     model_config = {"from_attributes": True}
 
+class RegionResponseShortDTO(BaseModel):
+    country: str
+    type: RegionType
+
+    model_config = {"from_attributes": True}
+
 class RegionListResponseDTO(BaseModel):
     regions: list[RegionResponseDTO]
     total: int

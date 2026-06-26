@@ -16,7 +16,7 @@ email-validator==2.3.0         # Validación de emails
 # ── Autenticacion, Hashing y Oauth ─────────────────────────────────────────────────
 python-jose==3.5.0             # JWT para autenticación
 httpx==0.28.0                  # Cliente HTTP para autenticación externa
-bcrypt==5.0.0                   # Algoritmo de hashing bcrypt
+bcrypt==5.0.0                  # Algoritmo de hashing bcrypt
 
 # ── IDs únicos ─────────────────────────────────────────────────────────────────
 python-ulid==3.0.0              # Genera IDs ordenables cronológicamente
