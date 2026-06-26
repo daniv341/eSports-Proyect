@@ -4,12 +4,15 @@ from src.platform.application.ports.platform_dtos import CreatePlatformDTO, Plat
 from src.platform.domain.platform import Platform
 from src.platform.domain.platform_repository import PlatformRepository
 
+from src.platform.application.servicies.platform_validator import _to_platform_unicity
 
 class CreatePlatformUseCase:
     def __init__(self, platform_repository: PlatformRepository):
         self._repo = platform_repository
 
     async def execute(self, dto: CreatePlatformDTO) -> PlatformResponseDTO:
+        await _to_platform_unicity(dto, self._repo)
+        
         platform = Platform(
             id=str(ULID()),
             console=dto.console,

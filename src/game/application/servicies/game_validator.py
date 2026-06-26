@@ -13,7 +13,7 @@ async def _to_game_unicity(game: Game, game_repository: GameRepository) -> None:
         # Verificar unicidad de title
         existing_title = await game_repository.find_by_title(game.title)
         if existing_title:
-            raise EntityAlreadyExistsException("Juego", "title", game.title)
+            raise EntityAlreadyExistsException("Game", "title", game.title)
         
         return None
 

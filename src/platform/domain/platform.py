@@ -2,8 +2,6 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
 
-from src.shared.exceptions.domain_exceptions import InvalidValueException
-
 
 class PlatformStatus(str, Enum):
     ACTIVE = "ACTIVE"

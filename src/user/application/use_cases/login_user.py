@@ -15,7 +15,7 @@ class LoginUserUseCase:
             raise InvalidValueException("user", "cuenta desactivada")
         # verificamos la contraseña
         if not verify_password(dto.password, user.password):
-            raise InvalidValueException("password", "credenciales inválidas")
+            raise InvalidValueException("credenciales inválidas, vuelva a intentar")
 
         # si la contraseña es correcta, generamos un token de acceso y lo retornamos
         token = create_access_token({"sub": user.id, "email": user.email})

@@ -29,6 +29,13 @@ class SQLAlchemyPlatformRepository(PlatformRepository):
         )
         model = result.scalar_one_or_none()
         return PlatformMapper.to_domain(model) if model else None
+    
+    async def find_by_console(self, console: str) -> Platform | None:
+        result = await self._session.execute(
+            select(PlatformModel).where(PlatformModel.console == console)
+        )
+        model = result.scalar_one_or_none()
+        return PlatformMapper.to_domain(model) if model else None
 
     async def find_all(self, skip: int = 0, limit: int = 20) -> list[Platform]:
         result = await self._session.execute(

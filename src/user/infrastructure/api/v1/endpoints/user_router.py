@@ -28,6 +28,7 @@ from src.user.infrastructure.api.v1.dependencies import (
     get_delete_user_use_case,
 )
 
+# esta libreria hace que debas estar autenticado para acceder a un endpoint
 from src.shared.config.auth_dependencies import CurrentUser
 
 router = APIRouter(prefix="/users", tags=["Users"])
@@ -94,7 +95,7 @@ async def list_users(
 async def get_user(
     user_id: str,
     use_case: Annotated[GetUserUseCase, Depends(get_get_user_use_case)],
-    #current_user: CurrentUser, # con esta linea se asegura que el usuario esté autenticado para poder acceder al endpoint
+    current_user: CurrentUser, # con esta linea se asegura que el usuario esté autenticado para poder acceder al endpoint
 ) -> UserResponseDTO:
     return await use_case.execute_by_id(user_id)
 

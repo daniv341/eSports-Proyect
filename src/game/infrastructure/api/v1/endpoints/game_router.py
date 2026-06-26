@@ -86,7 +86,7 @@ async def update_game_by_id(
     return await use_case.execute_by_id(game_id, dto)
 
 @router.patch(
-    "/title/{game_id}",
+    "/title/{game_title}",
     response_model=GameResponseDTO,
     summary="Actualizar un juego por title",
 )
@@ -111,7 +111,7 @@ async def delete_game_by_id(
 
 # delete para eliminar un juego por su titulo
 @router.delete(
-    "/title/{game_id}",
+    "/title/{game_title}",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Eliminar un juego por title",
 )

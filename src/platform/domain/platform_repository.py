@@ -20,6 +20,11 @@ class PlatformRepository(ABC):
         ...
 
     @abstractmethod
+    async def find_by_console(self, console: str) -> Platform | None:
+        """Busca un platform por su console."""
+        ...
+
+    @abstractmethod
     async def find_all(self, skip: int = 0, limit: int = 20) -> list[Platform]:
         """Devuelve una lista paginada de platforms."""
         ...
