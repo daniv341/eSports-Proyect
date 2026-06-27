@@ -30,7 +30,9 @@ async def _to_player_unicity(player: Player, player_repository: PlayerRepository
         
         return None
 
-async def _to_player_validator(player: Player, user_repository: UserRepository, game_repository: GameRepository, region_repository: RegionRepository, platform_repository: PlatformRepository) -> tuple[Game, Region, Platform]:   
+async def _to_player_validator(player: Player, user_repository: UserRepository, game_repository: GameRepository, region_repository: RegionRepository, platform_repository: PlatformRepository) -> tuple[Game, Region, Platform]:  
+        game = None
+        platform = None
         # comprobar que el user_id exista, de lo contrario lanza error
         user = await user_repository.find_by_id(player.user_id)
         if not user:
@@ -57,10 +59,6 @@ async def _to_update_player_validator(player: Player, user_repository: UserRepos
         game = None
         country = None
         platform = None
-        
-        user = await user_repository.find_by_id(player.user_id)
-        if not user:
-            raise EntityNotFoundException("User", player.user_id)
         
         # comprobar que el game exista, de lo contrario lanza error
         game = await game_repository.find_by_id(player.game)

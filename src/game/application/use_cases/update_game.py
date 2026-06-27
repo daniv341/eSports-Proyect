@@ -22,6 +22,8 @@ class UpdateGameUseCase:
         if not game:
             raise EntityNotFoundException("Juego", game_id)
 
+        platform = await _to_update_game_validator(game, self._repo_platform)
+
         # solo actualiza los campos que vienen en el DTO, es decir debe tener los mismo campos que UpdateGameDTO
         if dto.release_date is not None:
             game.release_date = dto.release_date
@@ -29,7 +31,6 @@ class UpdateGameUseCase:
             game.publisher = dto.publisher
         # **puedes llegar a pensar que si platform no viene en el update dto lo cambiara por None, pero no es asi, al no pasar por este bloque nunca lo cambia**
         if dto.platform is not None:
-            platform = await _to_update_game_validator(dto, self._repo_platform)
             game.platform = dto.platform
         if dto.description is not None:
             game.description = dto.description

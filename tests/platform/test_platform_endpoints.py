@@ -85,7 +85,7 @@ class TestGetAllPlatforms:
         print(type(response.json()))
         print(response.json())
         platforms = response.json()["platforms"]
-        platform = next((r for r in platforms if r["id"] == created_platform["id"]), None)
+        platform = next((p for p in platforms if p["id"] == created_platform["id"]), None)
         assert platform is not None
         for field in ("id", "console", "status"):
             assert field in platform

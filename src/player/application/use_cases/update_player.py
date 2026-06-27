@@ -25,8 +25,8 @@ class UpdatePlayerUseCase:
         player = await self._repo.find_by_id(player_id)
         if not player:
             raise EntityNotFoundException("Jugador", player_id)
-        
-        game, country, platform = await _to_update_player_validator(dto, self._repo_user, self._repo_game, self._repo_region, self._repo_platform)
+
+        game, country, platform = await _to_update_player_validator(player, self._repo_user, self._repo_game, self._repo_region, self._repo_platform)
 
         # Solo actualiza los campos que vienen en el DTO
         if dto.full_name is not None:

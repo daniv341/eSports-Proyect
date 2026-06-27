@@ -134,8 +134,6 @@ class TestGetAllGames:
     # prueba el endpoint de getall si devuelve todos los campos correspondientes del dto
     def test_get_all_game_fields(self, created_game, client):
         response = client.get("/api/v1/games/")
-        print(type(response.json()))
-        print(response.json())
         games = response.json()["games"]
         game = next((g for g in games if g["id"] == created_game["id"]), None)
         assert game is not None

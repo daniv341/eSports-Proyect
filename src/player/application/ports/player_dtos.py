@@ -14,8 +14,8 @@ class CreatePlayerDTO(BaseModel):
     full_name: str
     country: str
     date_of_birth: datetime
-    game: str | None = None
-    platform: str | None = None
+    game: str
+    platform: str
     bio: str | None = None
     avatar_url: str | None = None
 
