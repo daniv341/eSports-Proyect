@@ -4,7 +4,7 @@ from src.platform.application.ports.platform_dtos import CreatePlatformDTO, Plat
 from src.platform.domain.platform import Platform
 from src.platform.domain.platform_repository import PlatformRepository
 
-from src.platform.application.servicies.platform_validator import _to_platform_unicity
+from src.platform.application.services.platform_validator import _to_platform_unicity
 
 class CreatePlatformUseCase:
     def __init__(self, platform_repository: PlatformRepository):

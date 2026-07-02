@@ -169,7 +169,6 @@ class TestGetAllPlayers:
     # prueba el endpoint de getall si devuelve lo que tiene hasta ahora
     def test_get_all_returns_list(self, client):
         response = client.get("/api/v1/players/")
-        print(response.json())
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, dict)
@@ -180,7 +179,6 @@ class TestGetAllPlayers:
     def test_get_all_contains_created_player(self, created_player, client):
         response = client.get("/api/v1/players/")
         players = response.json()["players"]
-        print(response.json())
         ids = [p["id"] for p in players]
         assert created_player["id"] in ids
 

@@ -24,6 +24,7 @@ from src.game.infrastructure.api.v1.endpoints.game_router import router as game_
 from src.region.infrastructure.api.v1.endpoints.region_router import router as region_router
 from src.platform.infrastructure.api.v1.endpoints.platform_router import router as platform_router
 from src.user.infrastructure.api.v1.endpoints.user_router import router as user_router
+from src.tournament.infrastructure.api.v1.endpoints.tournament_router import router as tournament_router
 
 
 @asynccontextmanager
@@ -64,6 +65,7 @@ app.include_router(game_router, prefix=API_PREFIX)
 app.include_router(region_router, prefix=API_PREFIX)
 app.include_router(platform_router, prefix=API_PREFIX)
 app.include_router(user_router, prefix=API_PREFIX)
+app.include_router(tournament_router, prefix=API_PREFIX)
 
 # sirve para ver que todo este bien jeje
 @app.get("/ok", tags=["OK"])

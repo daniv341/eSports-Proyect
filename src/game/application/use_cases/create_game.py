@@ -8,7 +8,7 @@ from src.platform.domain.platform_repository import PlatformRepository
 
 from src.platform.application.ports.platform_dtos import PlatformResponseShortDTO
 
-from src.game.application.servicies.game_validator import _to_game_validator, _to_game_unicity
+from src.game.application.services.game_validator import _to_game_validator, _to_game_unicity
 
 class CreateGameUseCase:
     # inyecta el repositorio por el constructor, lo que permite separar al objeto para poder probarlo con un repositorio simulado o mockeado

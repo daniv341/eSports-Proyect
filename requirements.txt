@@ -9,7 +9,7 @@ psycopg2-binary==2.9.12
 alembic==1.14.0                 # Migraciones de base de datos
 
 # ── Validación y configuración ─────────────────────────────────────────────────
-pydantic==2.10.0
+pydantic==2.10.0                # Validación de datos y serialización
 pydantic-settings==2.6.0        # Lectura de variables de entorno (.env)
 email-validator==2.3.0         # Validación de emails
 

@@ -13,7 +13,7 @@ from src.game.application.ports.game_dtos import GameResponseShortDTO
 from src.region.application.ports.region_dtos import RegionResponseShortDTO
 from src.platform.application.ports.platform_dtos import PlatformResponseShortDTO
 
-from src.player.application.servicies.player_validator import _to_player_validator, _to_player_unicity
+from src.player.application.services.player_validator import _to_player_validator, _to_player_unicity
 
 class CreatePlayerUseCase:
     def __init__(self, player_repository: PlayerRepository, user_repository: UserRepository, game_repository: GameRepository, region_repository: RegionRepository, platform_repository: PlatformRepository):

@@ -41,18 +41,18 @@ class TestUsername:
         with pytest.raises(InvalidValueException):
             Username("ab")
 
-    def test_valid_email(self):
+    def test_valid_username(self):
         username = Username("Toad18")
         assert username.value == "Toad18"
 
 class TestFullname:
-    def test_invalid_username(self):
+    def test_invalid_fullname(self):
         with pytest.raises(InvalidValueException):
             FullName("a")
 
-    def test_valid_email(self):
-        username = Username("carlos perez")
-        assert username.value == "carlos perez"
+    def test_valid_fullname(self):
+        fullname = Username("carlos perez")
+        assert fullname.value == "carlos perez"
 
 class TestStatus:
     def test_ban_player(self):
