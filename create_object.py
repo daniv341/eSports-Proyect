@@ -804,9 +804,9 @@ from src.main import app
 
 
 @pytest.fixture(scope="session")
-def client():
-    """Cliente HTTP compartido por toda la sesión de tests."""
-    with TestClient(app) as c:
+@pytest.fixture 
+def client(): 
+    with TestClient(app) as c: 
         yield c
 
 
@@ -822,7 +822,7 @@ def {obj}_payload() -> dict:
 
 
 @pytest.fixture
-def created_{obj}({obj}_payload: dict, client: TestClient) -> dict:
+def created_{obj}({obj}_payload: dict, client) -> dict:
     """Crea un {obj} real en la BD y devuelve la respuesta; útil como precondición."""
     response = client.post("/api/v1/{plural}/", json={obj}_payload)
     assert response.status_code == 201, f"Setup falló: {{response.text}}"
@@ -833,7 +833,7 @@ def created_{obj}({obj}_payload: dict, client: TestClient) -> dict:
 
 class TestCreate{pascal}:
 
-    def test_create_{obj}_success(self, {obj}_payload: dict, client: TestClient):
+    def test_create_{obj}_success(self, {obj}_payload: dict, client):
         """POST con datos válidos devuelve 201 y los campos esperados."""
         response = client.post("/api/v1/{plural}/", json={obj}_payload)
         assert response.status_code == 201
@@ -842,25 +842,25 @@ class TestCreate{pascal}:
         assert data["status"] == "active"
         assert "id" in data
 
-    def test_create_{obj}_returns_timestamps(self, {obj}_payload: dict, client: TestClient):
+    def test_create_{obj}_returns_timestamps(self, {obj}_payload: dict, client):
         """POST devuelve created_at y updated_at."""
         response = client.post("/api/v1/{plural}/", json={obj}_payload)
         data = response.json()
         assert "created_at" in data
         assert "updated_at" in data
 
-    def test_create_{obj}_missing_required_field(self, {obj}_payload: dict, client: TestClient):
+    def test_create_{obj}_missing_required_field(self, {obj}_payload: dict, client):
         """POST sin el campo 'name' devuelve 422."""
         payload = {{k: v for k, v in {obj}_payload.items() if k != "name"}}
         response = client.post("/api/v1/{plural}/", json=payload)
         assert response.status_code == 422
 
-    def test_create_{obj}_empty_name(self, {obj}_payload: dict, client: TestClient):
+    def test_create_{obj}_empty_name(self, {obj}_payload: dict, client):
         """POST con name vacío devuelve 422 (validado en la entidad de dominio)."""
         response = client.post("/api/v1/{plural}/", json={{**{obj}_payload, "name": ""}})
         assert response.status_code == 422
 
-    def test_create_{obj}_name_too_short(self, {obj}_payload: dict, client: TestClient):
+    def test_create_{obj}_name_too_short(self, {obj}_payload: dict, client):
         """POST con name de 1 caracter devuelve 422."""
         response = client.post("/api/v1/{plural}/", json={{**{obj}_payload, "name": "A"}})
         assert response.status_code == 422
@@ -870,7 +870,7 @@ class TestCreate{pascal}:
 
 class TestGetAll{plural_title}:
 
-    def test_get_all_returns_expected_shape(self, client: TestClient):
+    def test_get_all_returns_expected_shape(self, client):
         """GET / devuelve un dict con clave 'items' que es una lista."""
         response = client.get("/api/v1/{plural}/")
         assert response.status_code == 200
@@ -878,13 +878,13 @@ class TestGetAll{plural_title}:
         assert "items" in data
         assert isinstance(data["items"], list)
 
-    def test_get_all_contains_created_{obj}(self, created_{obj}: dict, client: TestClient):
+    def test_get_all_contains_created_{obj}(self, created_{obj}: dict, client):
         """El {obj} recién creado aparece en el listado."""
         response = client.get("/api/v1/{plural}/")
         ids = [item["id"] for item in response.json()["items"]]
         assert created_{obj}["id"] in ids
 
-    def test_get_all_{obj}_fields(self, created_{obj}: dict, client: TestClient):
+    def test_get_all_{obj}_fields(self, created_{obj}: dict, client):
         """Cada item del listado contiene los campos del ResponseDTO."""
         response = client.get("/api/v1/{plural}/")
         items = response.json()["items"]
@@ -893,7 +893,7 @@ class TestGetAll{plural_title}:
         for field in ("id", "name", "status", "created_at", "updated_at"):
             assert field in item, f"Campo '{{field}}' ausente en el item"
 
-    def test_get_all_pagination_skip(self, client: TestClient):
+    def test_get_all_pagination_skip(self, client):
         """El parámetro skip es aceptado sin errores."""
         response = client.get("/api/v1/{plural}/?skip=0&limit=5")
         assert response.status_code == 200
@@ -903,19 +903,19 @@ class TestGetAll{plural_title}:
 
 class TestGet{pascal}ById:
 
-    def test_get_{obj}_by_id_success(self, created_{obj}: dict, client: TestClient):
+    def test_get_{obj}_by_id_success(self, created_{obj}: dict, client):
         """GET /{{id}} devuelve 200 y el mismo ID."""
         {obj}_id = created_{obj}["id"]
         response = client.get(f"/api/v1/{plural}/{{{obj}_id}}")
         assert response.status_code == 200
         assert response.json()["id"] == {obj}_id
 
-    def test_get_{obj}_by_id_not_found(self, client: TestClient):
+    def test_get_{obj}_by_id_not_found(self, client):
         """GET con ID inexistente devuelve 404."""
         response = client.get("/api/v1/{plural}/id-que-no-existe-99999")
         assert response.status_code == 404
 
-    def test_get_{obj}_by_id_returns_correct_data(self, created_{obj}: dict, client: TestClient):
+    def test_get_{obj}_by_id_returns_correct_data(self, created_{obj}: dict, client):
         """Los datos devueltos coinciden con los del objeto creado."""
         response = client.get(f"/api/v1/{plural}/{{created_{obj}['id']}}")
         data = response.json()
@@ -927,7 +927,7 @@ class TestGet{pascal}ById:
 
 class TestUpdate{pascal}:
 
-    def test_update_{obj}_success(self, created_{obj}: dict, client: TestClient):
+    def test_update_{obj}_success(self, created_{obj}: dict, client):
         """PATCH con datos válidos devuelve 200 y refleja los cambios."""
         {obj}_id = created_{obj}["id"]
         new_name = f"updated_{{uuid.uuid4().hex[:6]}}"
@@ -935,12 +935,12 @@ class TestUpdate{pascal}:
         assert response.status_code == 200
         assert response.json()["name"] == new_name
 
-    def test_update_{obj}_not_found(self, client: TestClient):
+    def test_update_{obj}_not_found(self, client):
         """PATCH con ID inexistente devuelve 404."""
         response = client.patch("/api/v1/{plural}/id-8382heds", json={{"name": "x" * 10}})
         assert response.status_code == 404
 
-    def test_update_{obj}_updates_updated_at(self, created_{obj}: dict, client: TestClient):
+    def test_update_{obj}_updates_updated_at(self, created_{obj}: dict, client):
         """PATCH actualiza el campo updated_at."""
         {obj}_id = created_{obj}["id"]
         original = created_{obj}["updated_at"]
@@ -948,13 +948,13 @@ class TestUpdate{pascal}:
         response = client.get(f"/api/v1/{plural}/{{{obj}_id}}")
         assert response.json()["updated_at"] >= original
 
-    def test_update_{obj}_deactivate(self, created_{obj}: dict, client: TestClient):
+    def test_update_{obj}_deactivate(self, created_{obj}: dict, client):
         """PATCH con status inactive cambia el estado correctamente."""
         {obj}_id = created_{obj}["id"]
         response = client.patch(f"/api/v1/{plural}/{{{obj}_id}}", json={{"status": "inactive"}})
         assert response.status_code in (200, 422)  # 422 si la entidad restringe la transición
 
-    def test_update_{obj}_invalid_status(self, created_{obj}: dict, client: TestClient):
+    def test_update_{obj}_invalid_status(self, created_{obj}: dict, client):
         """PATCH con un status que no existe en el Enum devuelve 422."""
         response = client.patch(
             f"/api/v1/{plural}/{{created_{obj}['id']}}",
@@ -967,7 +967,7 @@ class TestUpdate{pascal}:
 
 class TestDelete{pascal}:
 
-    def test_delete_{obj}_success(self, {obj}_payload: dict, client: TestClient):
+    def test_delete_{obj}_success(self, {obj}_payload: dict, client):
         """DELETE devuelve 204 y el objeto deja de existir."""
         create_resp = client.post("/api/v1/{plural}/", json={obj}_payload)
         {obj}_id = create_resp.json()["id"]
@@ -978,12 +978,12 @@ class TestDelete{pascal}:
         get_resp = client.get(f"/api/v1/{plural}/{{{obj}_id}}")
         assert get_resp.status_code == 404
 
-    def test_delete_{obj}_not_found(self, client: TestClient):
+    def test_delete_{obj}_not_found(self, client):
         """DELETE con ID inexistente devuelve 404."""
         response = client.delete("/api/v1/{plural}/id-inexistente-jeje")
         assert response.status_code == 404
 
-    def test_delete_{obj}_idempotency(self, {obj}_payload: dict, client: TestClient):
+    def test_delete_{obj}_idempotency(self, {obj}_payload: dict, client):
         """Eliminar dos veces el mismo objeto: el segundo intento devuelve 404."""
         create_resp = client.post("/api/v1/{plural}/", json={obj}_payload)
         {obj}_id = create_resp.json()["id"]

@@ -21,12 +21,12 @@ async def _to_player_unicity(player: Player, player_repository: PlayerRepository
      # Verificar unicidad de user_id
         existing_user_id = await player_repository.find_by_user_id(player.user_id)
         if existing_user_id:
-            raise EntityAlreadyExistsException("Jugador", "user_id", player.user_id)
+            raise EntityAlreadyExistsException("Player", "user_id", player.user_id)
         
         # Verificar unicidad de username
         existing_username = await player_repository.find_by_username(player.username)
         if existing_username:
-            raise EntityAlreadyExistsException("Jugador", "username", player.username)
+            raise EntityAlreadyExistsException("Player", "username", player.username)
         
         return None
 

@@ -122,7 +122,6 @@ class TestCreatePlayer:
             "platform": random_platform_id(),
         }
         response = client.post("/api/v1/players/", json=payload)
-        print(response.json())
         assert response.status_code == 201
         data = response.json()
         assert data["status"] == "ACTIVE"
@@ -141,7 +140,7 @@ class TestCreatePlayer:
         response = client.post("/api/v1/players/", json=payload)
         assert response.status_code == 422
 
-    # prueba el endpoint de post con title vacio, lanza error
+    # prueba el endpoint de post con username vacio, lanza error
     def test_create_player_empty_title(self, player_payload, client):
         payload = {**player_payload, "username": ""}
         response = client.post("/api/v1/players/", json=payload)
@@ -237,9 +236,9 @@ class TestUpdateGame:
     # prueba el endpoint de patch para actualizar el status BANNED a SUSPENDED, lanza error
     def test_update_player_discontinued_to_inactive_raises_error(self, created_player, client):
         player_id = created_player["id"]
-        # primero pasar a DISCONTINUED
+        # primero pasar a BANNED
         client.patch(f"/api/v1/players/{player_id}", json={"status": "BANNED"})
-        # luego intentar pasar a INACTIVE
+        # luego intentar pasar a SUSPENDED
         response = client.patch(f"/api/v1/players/{player_id}", json={"status": "SUSPENDED"})
         assert response.status_code == 422
 
