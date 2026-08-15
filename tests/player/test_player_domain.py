@@ -51,7 +51,7 @@ class TestFullname:
             FullName("a")
 
     def test_valid_fullname(self):
-        fullname = Username("carlos perez")
+        fullname = FullName("carlos perez")
         assert fullname.value == "carlos perez"
 
 class TestStatus:

@@ -32,6 +32,12 @@ class TeamResponseDTO(BaseModel):
 
     model_config = {"from_attributes": True}
 
+class TeamResponseShortDTO(BaseModel):
+    name: str
+    tag: str | None = None
+
+    model_config = {"from_attributes": True}
+
 
 class TeamListResponseDTO(BaseModel):
     teams: list[TeamResponseDTO]

@@ -14,6 +14,8 @@ from src.platform.infrastructure.repositories.platform_model import PlatformMode
 from src.user.infrastructure.repositories.user_model import UserModel                    # noqa: F401
 from src.tournament.infrastructure.repositories.tournament_model import TournamentModel                    # noqa: F401
 from src.team.infrastructure.repositories.team_model import TeamModel                    # noqa: F401
+from src.team_roster.infrastructure.repositories.team_roster_model import TeamRosterModel                    # noqa: F401
+from src.team_roster.infrastructure.repositories.team_roster_player_model import TeamRosterPlayerModel                    # noqa: F401
 #from src.team.infrastructure.repositories.team_model import TeamModel                # noqa: F401
 #from src.notification.infrastructure.repositories.notification_model import NotificationModel  # noqa: F401
 

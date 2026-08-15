@@ -67,6 +67,11 @@ class PlayerResponseDTO(BaseModel):
     
     model_config = {"from_attributes": True}
 
+class PlayerResponseShortDTO(BaseModel):
+    username: str
+
+    model_config = {"from_attributes": True}
+
 class PlayerListResponseDTO(BaseModel):
     players: list[PlayerResponseDTO]
     total: int
